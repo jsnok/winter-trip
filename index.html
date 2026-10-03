@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>2026 겨울 유럽여행</title>
+<meta name="description" content="2026년 12월 독일·오스트리아·체코 여행 일정표">
+<meta name="theme-color" content="#EDF1F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D161C" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="겨울 유럽여행">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* 독립 실행용 기본값 */
+:root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+</style>
+<style>
+/* 레이아웃: 역 출발 안내판 같은 날짜 헤더 + 노선도처럼 세로로 이어지는 시간 축. 한 손 조작용 하단 탭바, 좁은 단일 컬럼. */
+:root {
+  --bg: #EDF1F3;          /* 서리 낀 창 */
+  --surface: #FFFFFF;
+  --surface-2: #DFE7EB;
+  --fg: #13222B;
+  --muted: #4D606B;
+  --line: #C6D2D8;
+  --fir: #1C5D4B;         /* 전나무 */
+  --on-fir: #FFFFFF;
+  --wine: #9B2C3F;        /* 글뤼바인 */
+  --board: #14303C;       /* 야간열차 안내판 */
+  --board-fg: #F2F6F7;
+  --board-muted: #B4C6CE;
+  --board-line: #2F4C59;
+  --done: #1A6549;
+  --done-bg: #D6EDE2;
+  --todo: #9B2C3F;
+  --todo-bg: #F7DDE2;
+  --warn: #7A4E00;
+  --warn-bg: #FAE9C3;
+  --focus: #0B6BCB;
+  --font-display: "Hahmlet", "Noto Serif KR", "Apple SD Gothic Neo", "Malgun Gothic", serif;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D161C; --surface: #16232C; --surface-2: #20313C; --fg: #E7EEF1; --muted: #9DB0BB; --line: #2D414D;
+    --fir: #7CCBAE; --on-fir: #0B1A15; --wine: #F0919E;
+    --board: #1B2D38; --board-fg: #F2F6F7; --board-muted: #AFC1CA; --board-line: #34505D;
+    --done: #7CCBAE; --done-bg: #153A2E; --todo: #F3A0AB; --todo-bg: #43212B; --warn: #EDBE66; --warn-bg: #3A2E12;
+    --focus: #7DB9FF;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D161C; --surface: #16232C; --surface-2: #20313C; --fg: #E7EEF1; --muted: #9DB0BB; --line: #2D414D;
+  --fir: #7CCBAE; --on-fir: #0B1A15; --wine: #F0919E;
+  --board: #1B2D38; --board-fg: #F2F6F7; --board-muted: #AFC1CA; --board-line: #34505D;
+  --done: #7CCBAE; --done-bg: #153A2E; --todo: #F3A0AB; --todo-bg: #43212B; --warn: #EDBE66; --warn-bg: #3A2E12;
+  --focus: #7DB9FF;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 1rem; line-height: 1.55;
+  -webkit-text-size-adjust: 100%; word-break: keep-all; overflow-wrap: anywhere;
+}
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+strong { font-weight: 700; }
+.num { font-variant-numeric: tabular-nums; }
+
+.app { max-width: 560px; margin: 0 auto; padding-inline: 16px; padding-block: 12px calc(6rem + env(safe-area-inset-bottom, 0px)); }
+
+/* 상단 */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 4px 12px; }
+.top > div { min-width: 0; }
+.top h1 { font-family: var(--font-display); font-weight: 700; font-size: 1.375rem; line-height: 1.25; letter-spacing: -0.01em; }
+.top p { color: var(--muted); font-size: 0.875rem; }
+.pill { flex: none; font-weight: 700; font-size: 0.9375rem; padding: 6px 12px; border-radius: 999px; background: var(--wine); color: var(--bg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* 날짜 칩 */
+.chips { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; display: flex; gap: 8px; overflow-x: auto; margin-inline: -16px; padding: 8px 16px 10px; background: var(--bg); border-bottom: 1px solid var(--line); scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; min-width: 68px; min-height: 68px; padding: 6px 10px; border-radius: var(--r); border: 1.5px solid var(--line); background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2; }
+.chip .d { font-size: 1.1875rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.chip .w { font-size: 0.8125rem; color: var(--muted); font-weight: 500; }
+.chip .c { font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
+.chip[aria-pressed="true"] { background: var(--fir); border-color: var(--fir); color: var(--on-fir); }
+.chip[aria-pressed="true"] .w { color: var(--on-fir); }
+.chip.today .w { color: var(--wine); font-weight: 700; }
+.chip.today[aria-pressed="true"] .w { color: var(--on-fir); }
+
+/* 날짜 안내판 */
+.board { background: var(--board); color: var(--board-fg); border-radius: var(--r); padding: 14px 14px 16px; margin-top: 14px; }
+.board-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.board-day { font-size: 0.9375rem; font-weight: 600; color: var(--board-muted); letter-spacing: 0.02em; font-variant-numeric: tabular-nums; min-width: 0; }
+.board-day b { color: var(--board-fg); }
+.tag-today { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--board-fg); color: var(--board); font-size: 0.8125rem; font-weight: 700; }
+.nav-sm { display: flex; gap: 6px; flex: none; }
+.nav-sm button { width: 44px; height: 44px; border-radius: 8px; border: 1.5px solid var(--board-line); color: var(--board-fg); display: grid; place-items: center; }
+.nav-sm button:disabled { opacity: 0.35; cursor: default; }
+.board h2 { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; line-height: 1.3; margin-top: 8px; text-wrap: balance; }
+.board .key { margin-top: 6px; color: var(--board-fg); font-size: 1rem; }
+.facts { display: grid; gap: 6px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--board-line); }
+.facts div { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 8px; font-size: 1rem; }
+.facts dt { color: var(--board-muted); font-size: 0.875rem; padding-top: 2px; }
+.facts dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* 알림 상자 */
+.alert { margin-top: 14px; padding: 12px 14px; border-radius: var(--r); background: var(--warn-bg); color: var(--fg); border: 1px solid var(--warn); }
+
+/* 섹션 제목 */
+.h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 26px 0 10px; }
+.h h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.1875rem; }
+.h span { color: var(--muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.lead { color: var(--muted); margin-bottom: 10px; }
+
+/* 타임라인 */
+.tl li { display: grid; grid-template-columns: 4.6rem 1.25rem minmax(0, 1fr); column-gap: 6px; position: relative; }
+.tl .time { padding-top: 1px; text-align: right; line-height: 1.2; }
+.tl .time b { display: block; font-size: 1.3125rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.tl .time b.txt { font-size: 1.0625rem; padding-top: 3px; }
+.tl .time small { display: block; font-size: 0.875rem; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.tl .rail { position: relative; }
+.tl .rail::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--line); }
+.tl li:first-child .rail::before { top: 10px; }
+.tl li:last-child .rail::before { bottom: auto; height: 10px; }
+.tl li:only-child .rail::before { display: none; }
+.tl .rail::after { content: ""; position: absolute; left: 50%; top: 7px; width: 13px; height: 13px; margin-left: -6.5px; border-radius: 50%; background: var(--bg); border: 3px solid var(--fir); }
+.tl .body { min-width: 0; padding-bottom: 20px; }
+.tl li:last-child .body { padding-bottom: 4px; }
+.tl .place { font-weight: 700; font-size: 1.0625rem; line-height: 1.4; }
+.tl .what { margin-top: 2px; }
+.tl .move { margin-top: 4px; color: var(--muted); display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 6px; }
+.tl .move svg { margin-top: 4px; }
+
+/* 배지 */
+.bdg { display: inline-block; padding: 1px 8px; border-radius: 6px; font-size: 0.8125rem; font-weight: 700; line-height: 1.5; white-space: nowrap; vertical-align: 1px; }
+.bdg.done { background: var(--done-bg); color: var(--done); }
+.bdg.todo { background: var(--todo-bg); color: var(--todo); }
+.bdg.plain { background: var(--surface-2); color: var(--fg); }
+.chk { display: inline; padding: 1px 6px; border-radius: 6px; background: var(--warn-bg); color: var(--warn); font-weight: 700; font-size: 0.875rem; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* 메모 목록 */
+.notes { display: grid; gap: 10px; }
+.notes li { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 8px; }
+.notes li::before { content: ""; width: 6px; height: 6px; margin-top: 0.62em; border-radius: 50%; background: var(--muted); }
+.opt { padding: 12px 14px; border: 1.5px dashed var(--line); border-radius: var(--r); }
+.opt .notes li::before { background: var(--fir); }
+
+/* 레코드 목록 (표 대체) */
+.recs > li { padding: 12px 0; border-top: 1px solid var(--line); }
+.recs > li:first-child { border-top: 0; padding-top: 2px; }
+.rec-h { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.rec-h b { min-width: 0; font-size: 1.0625rem; }
+.rec-h .amt { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.kv { display: grid; gap: 3px; margin-top: 4px; }
+.kv div { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 8px; }
+.kv dt { color: var(--muted); font-size: 0.875rem; padding-top: 2px; }
+.kv dd { font-variant-numeric: tabular-nums; }
+
+/* 예약 카드 */
+.cards { display: grid; gap: 10px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; }
+.card .row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.card .row > :first-child { min-width: 0; }
+.card .ey { color: var(--muted); font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.card .nm { font-weight: 700; font-size: 1.0625rem; line-height: 1.4; }
+.card .big { font-size: 1.375rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; margin-top: 6px; }
+.card .big small { font-size: 0.9375rem; font-weight: 500; color: var(--muted); }
+.card .memo { margin-top: 6px; }
+.card .sub { color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+/* 체크리스트 */
+.prog { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; }
+.prog p { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bar { height: 10px; border-radius: 5px; background: var(--surface-2); margin-top: 8px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--fir); border-radius: 5px; }
+.cks { display: grid; gap: 8px; margin-top: 12px; }
+.ck label { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; min-height: 56px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); cursor: pointer; }
+.ck input { width: 26px; height: 26px; margin: 1px 0 0; accent-color: var(--fir); }
+.ck .t { display: block; font-weight: 600; }
+.ck .m { display: block; color: var(--muted); margin-top: 3px; user-select: text; -webkit-user-select: text; }
+.ck .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.ck.on label { background: transparent; }
+.ck.on .t { color: var(--muted); text-decoration: line-through; font-weight: 500; }
+.grp { margin: 18px 0 0; font-weight: 700; color: var(--muted); font-size: 0.9375rem; letter-spacing: 0.02em; }
+
+/* 접는 섹션 */
+details.sec { border-top: 1px solid var(--line); }
+details.sec:last-of-type { border-bottom: 1px solid var(--line); }
+details.sec > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px; padding: 8px 2px; font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; cursor: pointer; list-style: none; }
+details.sec > summary::-webkit-details-marker { display: none; }
+details.sec > summary::after { content: ""; flex: none; width: 10px; height: 10px; margin-right: 6px; border-right: 2.5px solid var(--muted); border-bottom: 2.5px solid var(--muted); transform: rotate(45deg); transition: transform 0.15s; }
+details.sec[open] > summary::after { transform: rotate(-135deg); }
+details.sec > .in { padding: 0 2px 18px; }
+.sub-h { font-weight: 700; margin: 16px 0 8px; }
+.sub-h:first-child { margin-top: 0; }
+.route { display: grid; gap: 0; }
+.route li { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: 8px; position: relative; padding-bottom: 4px; }
+.route li i { position: relative; }
+.route li i::before { content: ""; position: absolute; left: 50%; top: 0; bottom: -4px; width: 3px; margin-left: -1.5px; background: var(--line); }
+.route li:first-child i::before { top: 10px; }
+.route li:last-child i::before { bottom: auto; height: 10px; }
+.route li.stop i::after { content: ""; position: absolute; left: 50%; top: 7px; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: var(--wine); }
+.route li.stop { font-weight: 700; }
+.route li.leg { color: var(--muted); font-size: 0.9375rem; }
+.tbl { overflow-x: auto; }
+.tbl table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.tbl th, .tbl td { text-align: left; padding: 9px 8px 9px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.tbl tr:first-child th, .tbl tr:first-child td { border-top: 0; }
+.tbl th { font-weight: 500; }
+.tbl td { text-align: right; padding-right: 0; font-weight: 600; white-space: nowrap; }
+.tbl tr.sum th, .tbl tr.sum td { font-weight: 700; }
+
+/* 이전·다음 */
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 26px; }
+.pager button { min-height: 52px; padding: 8px 12px; border-radius: var(--r); border: 1.5px solid var(--fir); color: var(--fir); font-weight: 700; font-variant-numeric: tabular-nums; }
+.pager button:disabled { border-color: var(--line); color: var(--muted); opacity: 0.6; cursor: default; }
+
+/* 하단 탭바 */
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.tabs div { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
+.tabs button { min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 0.8125rem; font-weight: 600; color: var(--muted); border-top: 3px solid transparent; }
+.tabs button[aria-current="page"] { color: var(--fir); border-top-color: var(--fir); font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div>
+      <h1>2026 겨울 유럽여행</h1>
+      <p>독일 · 오스트리아 · 체코 · 12/18(금)~12/30(수) · 부부 2인</p>
+    </div>
+    <span class="pill" id="status-pill"></span>
+  </div>
+
+  <main>
+    <section id="view-schedule" aria-label="일정">
+      <div class="chips" id="chips" role="group" aria-label="날짜 선택"></div>
+      <div id="day"></div>
+    </section>
+    <section id="view-booking" aria-label="예약" hidden></section>
+    <section id="view-todo" aria-label="할 일" hidden></section>
+    <section id="view-info" aria-label="정보" hidden></section>
+  </main>
+</div>
+
+<nav class="tabs" aria-label="화면 전환">
+  <div>
+    <button type="button" id="tab-schedule" data-tab="schedule">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none"/><path d="M3 10h18M8 3v4M16 3v4" fill="none"/></svg>
+      일정
+    </button>
+    <button type="button" id="tab-booking" data-tab="booking">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V6h18v3a3 3 0 0 0 0 6v3H3v-3a3 3 0 0 0 0-6z" fill="none"/><path d="M14 6v12" stroke-dasharray="2 3" fill="none"/></svg>
+      예약
+    </button>
+    <button type="button" id="tab-todo" data-tab="todo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" fill="none"/><path d="M8 12l3 3 5-6" fill="none"/></svg>
+      할 일
+    </button>
+    <button type="button" id="tab-info" data-tab="info">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none"/><path d="M12 11v6M12 7.5v.5" fill="none"/></svg>
+      정보
+    </button>
+  </div>
+</nav>
+
+<script>
+/* ===== 데이터: 여행계획_최종.md 기준 ===== */
+/* 시간 표기: "앞말|시각|뒷말". 항목: [시간, 장소, 할 일, 이동·결제] */
+var DAYS = [
+  { date: "12/18", dow: "금", chip: "뮌헨", title: "인천 → 뮌헨", key: "LH719 13:30 → 18:35, S반으로 시내", stay: "NH Collection München Bavaria", level: "중", sun: "뮌헨 08:00 – 16:20",
+    items: [
+      ["13:30", "인천 제1터미널", "LH719 출발 (약 13시간 5분)", "터미널은 출발 1주 전·전날 재확인"],
+      ["18:35", "뮌헨 공항 T2", "착륙 → 입국 심사·수하물", "**60~90분** 잡기. 첫 입국이라 지문·얼굴 등록(EES)이 있음"],
+      ["|20:00|경", "공항 지하 S반역", "표 구매 후 S8(또는 S1) 탑승, 약 40분", "1인 약 €14~15. 개찰구가 없으니 반드시 먼저 구매"],
+      ["|20:45|경", "뮌헨 중앙역", "호텔로 이동", "역 공사 중, 출구 표지 확인"],
+      ["|21:00|경", "NH Collection München Bavaria", "체크인 → 역 주변에서 가볍게 저녁", "중앙역 바로 옆 [확인 필요: 출구·도보 시간]"]
+    ],
+    notes: [
+      "S반이 멈추면: 공항 T2 앞 루프트한자 익스프레스 버스(약 45분, 1인 €12.50) 또는 택시(40~50분, €70~95).",
+      "뮌헨 S반 공사 공지는 11/20, 12/10에 확인합니다.",
+      "저녁: 중앙역 안 베이커리·누들 등 간단식. 마리엔광장 마켓은 21시에 닫아 이날은 가지 않습니다."
+    ] },
+  { date: "12/19", dow: "토", chip: "뮌헨", title: "뮌헨 → 뉘른베르크", key: "10:15 체크아웃 · 마리엔광장 마켓 · (축구) · 저녁 열차", stay: "Leonardo Royal Nürnberg", level: "중 (축구를 보면 상)", sun: "뮌헨 08:00 – 16:20",
+    alert: "**축구 일정이 아직 확정되지 않았습니다.** 공식 일정표에는 바이에른 뮌헨 vs 베르더 브레멘이 \"12/18~20 중, 시간 미정\"으로 나와 있습니다(10/1 확인). 아래 일정은 **토요일 15:30 킥오프에 표를 구한 경우**입니다.",
+    items: [
+      ["10:15", "NH Collection München Bavaria", "체크아웃, 짐 보관", "보관 가능 여부 사전 문의 ⬜"],
+      ["10:40", "마리엔광장", "크리스마스 마켓, 11시 시청 시계탑 인형극", "S반 2정거장 또는 도보 20분"],
+      ["12:15", "빅투알리엔 시장", "점심 (노점 소시지·수프), 1시간 이상 여유 있게", "도보 3분"],
+      ["13:45", "마리엔광장 → 프뢰트마닝역 → 알리안츠 아레나", "U6 약 16분 + 도보 15분", "가방은 A4 크기 이하만 반입"],
+      ["15:30", "알리안츠 아레나", "경기 (17:20쯤 종료)", ""],
+      ["17:30", "U6 → 중앙역", "경기 직후 매우 혼잡, 45~60분", ""],
+      ["18:30", "NH Collection München Bavaria", "짐 찾기", ""],
+      ["|19:00|~19:30", "뮌헨 중앙역", "열차 → 뉘른베르크", "ICE 약 1시간 10분, 지역열차(RE) 약 1시간 40분"],
+      ["|20:15|~21:10", "Leonardo Royal Hotel Nürnberg", "체크인, 간단한 저녁", "중앙역 바로 옆 [확인 필요]"]
+    ],
+    opt: ["프라우엔교회(마리엔광장 옆)."],
+    scen: [
+      ["토 15:30", "위 일정대로"],
+      ["토 18:30", "열차를 21~22시대로 미룸. 뉘른베르크 도착 22~23시. 호텔 프런트 운영 시간 확인 ⬜"],
+      ["금(12/18) 20:30", "18:35 착륙이라 관람이 사실상 불가능. 경기 포기"],
+      ["일(12/20)", "로텐부르크와 겹침. ㉠ 12/20에 뮌헨을 왕복하고 로텐부르크를 12/21 오전으로 옮기거나 ㉡ 경기를 포기"],
+      ["표를 못 구함 (또는 사지 않기로 함)", "오전 마켓과 점심을 여유 있게 보고, 오후는 레지던츠·BMW 벨트 중 한 곳. 16~17시대 열차로 일찍 뉘른베르크 이동"]
+    ],
+    notes: [
+      "교통권: **바이에른 티켓**(2인 €38~44 [확인 필요: 2026 가격]) 한 장으로 뮌헨 시내 교통과 뉘른베르크행 지역열차를 모두 탈 수 있습니다. 시간 제약이 없어 경기가 늦게 끝나도 안전합니다. ICE를 타려면 따로 예매해야 하고, 특가(Sparpreis)는 지정 열차만 탈 수 있으니 경기 종료 2시간 뒤 열차로 잡습니다.",
+      "이날은 성탄 전 마지막 토요일이라 마리엔광장이 가장 붐빕니다. 힘들면 인형극과 시장 점심 중 하나만 합니다.",
+      "독일 대중교통은 개찰구가 없고 불시 검표를 합니다. 무임승차 벌금 약 €60."
+    ] },
+  { date: "12/20", dow: "일", chip: "로텐부르크", title: "로텐부르크 당일치기 → 뉘른베르크 밤 마켓", key: "10:30경 열차 · 플뢴라인 · 성벽 · 밤 크리스트킨들마켓", stay: "Leonardo Royal Nürnberg", level: "중", sun: "로텐부르크 08:12 – 16:21",
+    items: [
+      ["약|10:30|", "뉘른베르크 중앙역", "출발 (안스바흐·슈타이나흐 환승, 약 1시간 20분). 10시 이후 첫 열차 [확인 필요: 출발 시각]", "바이에른 티켓으로 왕복"],
+      ["약|12:00|", "로텐부르크역 → 마르크트 광장", "광장 크리스마스 마켓 둘러보기", "도보 12~15분"],
+      ["12:30", "마르크트 광장", "점심(프랑켄 음식) + 슈네발, 1시간 이상", ""],
+      ["13:45", "플뢴라인", "대표 포토 스폿", "도보 5분"],
+      ["14:15", "성벽 위 산책로", "해 있을 때 걷기 (일몰 16:21)", ""],
+      ["15:30", "마르크트 광장 주변 카페", "따뜻한 곳에서 휴식", "도보"],
+      ["16:30", "라이터레스마르크트", "일몰 뒤 마을 조명, 글뤼바인", ""],
+      ["약|17:40|", "광장 → 로텐부르크역", "약 18시 열차 [확인 필요: 출발 시각]", "도보 12~15분"],
+      ["약|19:20|", "뉘른베르크 중앙역", "도착 [확인 필요]", ""],
+      ["|19:40|~21:00", "크리스트킨들마켓", "마켓에서 저녁: 뉘른베르크 소시지, 렙쿠헨, 글뤼바인 (21시 마감)", "도보 약 10분"]
+    ],
+    opt: ["부르크가르텐(타우버 계곡 전망), 시청 탑."],
+    notes: [
+      "일요일이라 열차가 줄어듭니다. 10/15에 12/20 운행과 정확한 시각을 확인합니다 ⬜. 위 열차 시각은 어림값입니다.",
+      "귀환 열차의 균형: 18시대 열차를 타면 로텐부르크의 조명 켜진 저녁을 충분히 보고, 뉘른베르크 밤 마켓은 1시간 20분쯤 봅니다. 밤 마켓을 더 길게 보고 싶으면 17시대 열차로 당깁니다. 열차가 늦어 밤 마켓이 짧아져도 12/21 오전에 낮 마켓을 다시 봅니다.",
+      "독일은 일요일에 일반 상점이 닫습니다. 기념품은 12/19 뮌헨이나 12/21 뉘른베르크에서 사는 것으로 계획합니다. 로텐부르크 크리스마스 상점의 일요일 영업은 [확인 필요]."
+    ] },
+  { date: "12/21", dow: "월", chip: "함부르크행", title: "뉘른베르크 구시가 → 함부르크", key: "낮 마켓 · 카이저부르크 · 14시 전후 ICE · 시청 광장 마켓", stay: "Holiday Inn HafenCity", level: "중", sun: "함부르크 08:34 – 16:01 (낮이 가장 짧음)",
+    items: [
+      ["10:15", "Leonardo Royal Hotel Nürnberg", "체크아웃, 짐은 호텔에 보관", "역 바로 옆이라 돌아오기 쉬움"],
+      ["10:30", "크리스트킨들마켓", "낮 마켓, 쇠너 브루넨(금빛 분수), 성모 교회", "도보"],
+      ["11:30", "카이저부르크 성", "성벽에서 도시 전망 (오르막). 내부 관람은 하지 않음", "도보 7분"],
+      ["12:15", "구시가", "점심, 1시간 정도", "내리막 도보"],
+      ["13:40", "호텔 → 뉘른베르크 중앙역", "짐 찾기, 열차 간식 구매", "구시가에서 호텔까지 도보 약 15분"],
+      ["|14:00|전후", "뉘른베르크 중앙역", "ICE → 함부르크 (약 4시간 30분) [확인 필요: 시간표 미확정]", "⬜ 판매 시작 시 바로 예매 + 좌석 지정"],
+      ["|18:30|전후", "함부르크 중앙역", "도착", ""],
+      ["19:00", "Holiday Inn HafenCity", "체크인, 지인과 만나기", "택시 약 7분"],
+      ["19:30", "시청 광장 크리스마스 마켓", "마켓 저녁, 21시까지", "U4 또는 도보 23분"],
+      ["21:00", "슈파이허슈타트", "돌아오는 길 운하 야경", "도보"]
+    ],
+    opt: ["성 제발두스 교회 → 헨커스테크 → 바이스게르버가세(나무다리·목조 골목), 성 로렌츠 교회(무료)."],
+    notes: [
+      "ICE는 12/13 시간표 개편 때문에 아직 시간표가 확정되지 않아 예매 대기 중입니다. 판매가 열리면 14시 전후 출발편을 바로 예매하고 좌석을 지정합니다. 실제 출발 시각에 따라 오전 일정과 점심 시간을 맞춥니다.",
+      "12/21은 성탄 귀성이 시작되는 날입니다. 좌석 지정 없이 타면 서서 갈 수 있습니다.",
+      "함부르크 시청 광장 마켓은 21시에 닫습니다. 열차가 늦어지면 이날 마켓은 짧게 보고, 12/22 낮에 다시 봅니다.",
+      "카이저부르크 성 겨울 운영시간 [확인 필요]."
+    ] },
+  { date: "12/22", dow: "화", chip: "함부르크", title: "함부르크 시내·항구 → 지인 집", key: "니콜라이 추모관 · 시청 광장 · 항구 · 엘프필하모니 · 지인 집", stay: "Holiday Inn HafenCity", level: "중", sun: "함부르크 08:34 – 16:01 (낮이 가장 짧음)",
+    items: [
+      ["10:15", "Holiday Inn HafenCity", "출발", "U4 + 도보"],
+      ["10:30", "성 니콜라이 추모관", "76m 전망대 + 지하 전시", "겨울 운영시간 [확인 필요]"],
+      ["11:45", "시청 광장", "시청 외관, 마켓(11시 개장)", "도보 6분"],
+      ["12:15", "시청 광장 주변", "점심, 1시간 이상", ""],
+      ["14:00", "란둥스브뤼켄", "항구 풍경, 생선 샌드위치", "U3"],
+      ["15:10", "72번 항구 페리", "란둥스브뤼켄 → 엘프필하모니 약 5분", "일반 교통권"],
+      ["15:20", "엘프필하모니 플라자", "무료 전망대, 16시경 일몰", ""],
+      ["16:30", "슈파이허슈타트 → 호텔", "조명 켜진 운하를 보며 걸어서 복귀, 도중에 카페", "도보"],
+      ["17:15", "Holiday Inn HafenCity", "**휴식**", ""],
+      ["18:30", "하펜시티", "겨울 마켓 산책 → 저녁", "도보"],
+      ["|20:00|~", "지인 집", "지인과 시간 → 숙소까지 도보", "도보"]
+    ],
+    opt: ["구 엘베 터널(란둥스브뤼켄 옆 강 아래 보행 터널), 칠레하우스, 성 미카엘 교회."],
+    notes: [
+      "교통권: HVV 앱 1일권으로 U반·S반·버스·항구 페리를 모두 탑니다. 9시 이후 그룹 1일권이 2인에게 더 쌀 수 있습니다 [확인 필요].",
+      "**비가 오면** 란둥스브뤼켄을 줄이고 미니어처 원더랜드를 이날로 당깁니다(예약 시간 변경 가능 여부 [확인 필요])."
+    ] },
+  { date: "12/23", dow: "수", chip: "야간열차", title: "함부르크 → 나이트젯", key: "알스터 호수 · 미니어처 원더랜드 · 20:28 나이트젯", stay: "나이트젯 2인실", level: "하", sun: "함부르크 08:34 – 16:01 (낮이 가장 짧음)",
+    items: [
+      ["10:30", "Holiday Inn HafenCity", "**샤워 후** 체크아웃, 짐 보관 (19:30까지)", "열차 객실에 샤워가 없음"],
+      ["11:00", "융페른슈티크", "알스터 호수 산책, '바이서 차우버' 마켓(11시 개장)", "U4 또는 도보"],
+      ["12:30", "시내", "점심, 1시간 이상", ""],
+      ["14:00", "미니어처 원더랜드", "자유 시간 (시간 지정 예약 필요 ⬜)", "도보"],
+      ["17:45", "하펜시티", "지인과 작별 저녁", "미니어처 원더랜드에서 도보"],
+      ["19:30", "Holiday Inn HafenCity", "짐 찾기", "도보"],
+      ["19:40", "호텔 → 함부르크 중앙역", "약 10분", "택시 또는 U4"],
+      ["20:00", "중앙역 플랫폼", "전광판에서 402호차 위치 확인", ""],
+      ["20:28", "함부르크 중앙역", "✅ 나이트젯 NJ491 출발 (402호차, 침대 91·92)", ""]
+    ],
+    notes: [
+      "티켓은 **A4 세로로 인쇄**하고, 예약자 여권을 지참합니다. 코드 부분은 접지 않습니다.",
+      "객실은 2인실 Double입니다. 객실 안에 화장실·세면대가 있고 샤워는 없습니다. 아침 식사가 포함됩니다.",
+      "열차용 물·간식은 저녁 전에 마트에서 삽니다.",
+      "12/13 시간표 개편 뒤에 출발 시각을 다시 확인합니다 ⬜."
+    ] },
+  { date: "12/24", dow: "목", chip: "빈", title: "빈 · 크리스마스 이브", key: "09:18 도착 · 구시가 브런치·산책 · 시청 광장 마켓 · 이브 디너", stay: "Leonardo Vienna Hbf", level: "중", sun: "빈 07:44 – 16:04",
+    items: [
+      ["|07:30|~08:30", "열차 객실", "아침 식사", ""],
+      ["09:18", "빈 중앙역", "도착 → 역 안 슈퍼에서 **물·간식 구매**", "30분~1시간 지연이 흔함"],
+      ["09:45", "Leonardo Hotel Vienna Hauptbahnhof", "짐 맡기기 (이른 체크인은 보장 안 됨)", "역에서 도보 약 5분 (400m)"],
+      ["10:30", "역 → 슈테판 광장", "**72시간권을 이때 개시**", "U1 3정거장, 약 6분"],
+      ["10:45", "카페하우스", "브런치로 야간열차 피로 풀기 (1시간 이상)", "도보"],
+      ["12:15", "슈테판 대성당 → 그라벤", "구시가를 짧게 산책", "도보"],
+      ["14:00", "호텔", "체크인 · 샤워 · 휴식", "U1"],
+      ["16:45", "시청 광장 크리스마스 마켓", "이브에는 18:30 마감", "트램 D, 환승 없이 약 15~18분"],
+      ["19:00", "이브 디너 식당", "⬜ 이브 디너 (직접 예약 예정. 후보 Wiener Wirtschaft는 4코스 1인 €75)", "식당이 정해지면 경로 확인 [확인 필요]"],
+      ["21:30", "호텔", "복귀", "식당 위치에 따라 지하철·트램 또는 택시"]
+    ],
+    opt: ["호프부르크 외관(그라벤에서 도보), 슈테판 대성당 자정 미사. 기본은 숙소 복귀입니다."],
+    notes: [
+      "이날은 09:18 열차 도착이라 아침 10시 규칙의 예외입니다. 대신 오전은 브런치와 짧은 산책만 하고 오후에 2시간 넘게 쉽니다. 열차가 늦거나 피곤하면 구시가 산책을 빼고 브런치 뒤 바로 호텔로 돌아옵니다.",
+      "**이브 저녁 18:30 이후에는 지하철·트램이 15분 간격**으로 줄어듭니다(지난 몇 해 기준). 24일 밤은 지하철이 밤새 다닙니다 [확인 필요: 2026 공지].",
+      "12/24 오후부터 12/27까지 빈의 일반 상점이 닫습니다. 중앙역 안 식당가와 슈퍼는 공휴일에도 엽니다(식당가 09~21시). 이브 당일은 일찍 닫을 수 있어 **도착 직후에 장을 봅니다.**",
+      "72시간권을 10:30에 개시하면 12/27 10:30까지 쓸 수 있습니다. 호텔이 역 옆이라 12/27 출발 때는 교통권이 필요 없습니다.",
+      "아침 식사: 호텔 예약은 조식 미포함입니다. 12/25~27 3일 아침은 중앙역 안 빵집·카페에서 해결합니다(공휴일에도 식당가 09~21시 영업). 10시 이후 출발 일정과 잘 맞습니다.",
+      "호텔 참고(후기): 샤워실에 문이 없고 전기주전자가 없습니다. 로비에 식수대가 있습니다. 사전 셀프 체크인이 가능하다는 후기가 있습니다."
+    ] },
+  { date: "12/25", dow: "금", chip: "빈", title: "빈 · 성탄절: 벨베데레와 프라터", key: "벨베데레 · 프라터 대관람차 · 링 야경", stay: "Leonardo Vienna Hbf", level: "하", sun: "빈 07:44 – 16:04",
+    items: [
+      ["오전", "호텔", "**휴식**", ""],
+      ["10:15", "호텔 → 빈 중앙역", "출발, 역 안 빵집·카페에서 늦은 아침 (호텔 조식 미포함)", "도보 약 5분"],
+      ["11:00", "벨베데레 상궁", "클림트 '키스' + 정원 (9~18시)", "역에서 도보 약 10~15분 또는 트램 D"],
+      ["13:30", "벨베데레 주변", "점심, 1시간 이상", ""],
+      ["15:15", "프라터 대관람차", "해 질 녘 시내 전망 (일몰 16:04)", "중앙역까지 도보 후 U1(환승 없이 약 10분), 모두 약 30분"],
+      ["16:30", "링슈트라세", "해 진 뒤 조명 켜진 오페라·국회의사당·시청. 트램에 앉아서 보고 카페에서 휴식", "트램 1·2번 또는 D"],
+      ["19:00", "시내", "⬜ 성탄절 저녁 (예약 필수)", ""]
+    ],
+    opt: ["미술사박물관. 2025년에 12/25 21시까지 연장 개관했습니다. 저녁 전에 넣을 수 있습니다 [확인 필요]."],
+    notes: [
+      "12/25는 공휴일입니다. 벨베데레의 12/25 개관 여부는 출처마다 달라 **12월 초에 반드시 확인**합니다. 입장권 예매 ⬜.",
+      "저녁 후보: Wiener Wirtschaft는 12/25·26에도 같은 4코스 메뉴(€75)를 내고 온라인 예약이 열려 있습니다(10/1 확인). 이브와 겹치지 않게 다른 식당을 잡아도 됩니다."
+    ] },
+  { date: "12/26", dow: "토", chip: "빈", title: "빈 · 성 슈테판의 날: 쇤브룬과 마지막 마켓", key: "쇤브룬(11:30 전후) · 숙소 휴식 · 마지막 마켓", stay: "Leonardo Vienna Hbf", level: "하", sun: "빈 07:44 – 16:04",
+    items: [
+      ["10:15", "호텔 → 빈 중앙역", "출발, 역 안 빵집에서 아침", "도보 약 5분"],
+      ["10:45", "빈 중앙역 → 쇤브룬", "이동", "U1 → 카를스플라츠 → U4 약 25분 + 궁전까지 도보"],
+      ["11:30", "쇤브룬 궁전", "⬜ 내부 투어(11:30 전후 시간 지정)", ""],
+      ["13:00", "쇤브룬", "쇤브룬 마켓 + 점심 (궁전 카페 또는 마켓), 정원은 짧게", ""],
+      ["15:00", "호텔", "**휴식**", "U4 → 카를스플라츠 → U1"],
+      ["18:00", "시청 광장 크리스마스 마켓", "마켓 마지막 날 (10~22시)", "트램 D"],
+      ["20:00", "시내", "빈에서의 마지막 저녁", ""]
+    ],
+    opt: ["호프부르크·왕궁정원 외관 산책(30~40분), 미술사박물관 또는 알베르티나 중 한 곳(미술사박물관 12/26 10~18시, 2025년 기준). 넣으려면 오후 휴식을 줄입니다."],
+    notes: [
+      "쇤브룬 정원은 바람을 막을 곳이 없으니 짧게 봅니다.",
+      "12/25, 12/26 밤도 지하철이 밤새 다닙니다(주말·공휴일 전날) [확인 필요]."
+    ] },
+  { date: "12/27", dow: "일", chip: "프라하행", title: "빈 → 프라하", key: "10~11시대 열차 · 구시가 광장 · 카를교 야경", stay: "Hotel Residence Agnes", level: "중", sun: "빈 07:44 – 16:04 · 프라하 08:01 – 16:05",
+    items: [
+      ["10:15", "Leonardo Hotel Vienna Hauptbahnhof", "체크아웃, 역에서 아침·간식 구매", "도보 약 5분"],
+      ["10~11시대", "빈 중앙역", "⬜ 열차 → 프라하 (약 4시간)", "시각 미정 [확인 필요]"],
+      ["14~15시", "프라하 중앙역", "도착", ""],
+      ["|15:30|경", "Hotel Residence Agnes", "체크인, 잠시 휴식", "택시 약 10분 또는 도보 18분"],
+      ["16:30", "구시가 광장", "크리스마스 마켓, 조명 켜진 광장 (일몰 16:05)", "도보 7~8분"],
+      ["18:00", "카를로바 거리 → 카를교", "조명 켜진 프라하성 야경", "도보 약 10분"],
+      ["19:30", "구시가", "저녁 (굴라시, 스비치코바, 필스너)", "도보"]
+    ],
+    opt: ["천문시계 정각 인형 행렬(광장 안), 구시청 탑 전망대. 탑은 12/28 오후로 넘겨도 됩니다."],
+    notes: [
+      "열차는 아직 판매 전입니다. 10~11시대 출발편으로 예매합니다. ÖBB 레일젯 외에 체코철도(ČD)와 RegioJet도 함께 확인합니다.",
+      "점심은 역에서 사서 열차 안에서 먹거나 식당칸을 이용합니다."
+    ] },
+  { date: "12/28", dow: "월", chip: "프라하", title: "프라하성 → 말라스트라나 → 카를교", key: "프라하성 · 말라스트라나 · 카를교(낮)", stay: "Hotel Residence Agnes", level: "중", sun: "프라하 08:01 – 16:05",
+    items: [
+      ["10:15", "Hotel Residence Agnes", "조식 후 출발", "지하철 A선 + 트램 22번 약 20분 (택시 10분)"],
+      ["10:45", "프라하성 · 성 비투스 대성당", "대성당 → 구왕궁", "성 통합권"],
+      ["12:30", "황금소로", "성 안 작은 집 골목 (겨울 9~16시)", "성 안 도보"],
+      ["13:30", "말라스트라나 광장", "계단길로 내려와 점심, 1시간 이상", "내리막 도보 약 15분"],
+      ["15:15", "카를교", "해 지기 전 낮 풍경 보며 구시가로 건너기 (일몰 16:05)", "도보 약 10분"],
+      ["16:15", "구시가 카페 또는 호텔", "**휴식**", "도보"],
+      ["저녁", "구시가", "클래식 콘서트 또는 저녁 (선택)", "도보"]
+    ],
+    opt: ["구시청 탑 전망대(12/27에 못 갔을 때)."],
+    notes: [
+      "성은 트램으로 올라가 걸어서 내려옵니다. 성탄 주간에는 보안검색 줄이 길 수 있습니다. 줄이 길면 황금소로를 줄이고 대성당과 구왕궁에 집중합니다.",
+      "프라하성의 건물들은 겨울에 16시에 닫습니다. 10:45에 도착해도 관람 시간은 충분합니다.",
+      "대중교통: PID Lítačka 앱에서 30분권을 필요할 때 삽니다."
+    ] },
+  { date: "12/29", dow: "화", chip: "귀국", title: "프라하 → 뮌헨 → 인천", key: "느긋한 조식 · 11:00 택시 · LH1691 13:45 · LH718 16:00", stay: "기내", level: "중", sun: "프라하 08:01 – 16:05",
+    items: [
+      ["오전", "Hotel Residence Agnes", "느긋한 조식, 짐 정리", ""],
+      ["10:45", "Hotel Residence Agnes", "체크아웃", ""],
+      ["11:00", "호텔 → 바츨라프 하벨 공항", "택시·우버", "약 30~40분, 600~800 CZK"],
+      ["13:45", "프라하 공항 T2", "LH1691 → 뮌헨 (14:40 도착)", "짐은 인천까지 연결, 탑승권 2장 받기"],
+      ["16:00", "뮌헨 T2", "LH718 → 인천", "환승 1시간 20분, 출국 심사 있음"]
+    ],
+    opt: ["오전 산책은 뺐습니다. 여유 있으면 10시 이후 호텔 주변을 20~30분만 걷고 10:40까지 돌아옵니다."],
+    notes: [
+      "환승 시간이 짧습니다. 앞쪽 좌석을 지정하고, 내리면 바로 환승 표지를 따라갑니다. LH1691이 30분 이상 늦으면 게이트나 앱에서 바로 재예약을 요청합니다.",
+      "세 구간이 한 예약번호입니다(확인 완료 ✅). 연결을 놓치면 항공사가 다음 편을 책임집니다."
+    ] },
+  { date: "12/30", dow: "수", chip: "인천", title: "인천 도착", key: "11:15 도착", stay: "—", level: "하", sun: "",
+    items: [
+      ["11:15", "인천 제1터미널", "도착", ""]
+    ],
+    notes: ["이날 오후에는 약속을 잡지 않습니다."] }
+];
+
+var FLIGHTS = [
+  ["LH719", "12/18", "인천 → 뮌헨", "13:30 → 18:35", "약 13시간 5분"],
+  ["LH1691", "12/29", "프라하 → 뮌헨", "13:45 → 14:40", "약 55분"],
+  ["LH718", "12/29→30", "뮌헨 → 인천", "16:00 → 11:15", "약 11시간 15분"]
+];
+
+/* [도시, 숙소, 기간, 박, 금액, 메모] */
+var HOTELS = [
+  ["뮌헨", "NH Collection München Bavaria", "12/18~19", 1, "₩303,000", "중앙역 옆. 12/19 18:30까지 짐 보관 문의 ⬜"],
+  ["뉘른베르크", "Leonardo Royal Hotel Nürnberg", "12/19~21", 2, "₩366,000", "중앙역 옆. 늦은 도착 시 프런트 시간 확인 ⬜. 12/21 13:40경까지 짐 보관"],
+  ["함부르크", "Holiday Inn Hamburg - HafenCity by IHG", "12/21~23", 2, "₩280,000", "지인 집 도보권. 12/23 19:30까지 짐 보관. 조식 포함 여부 [확인 필요]"],
+  ["빈", "Leonardo Hotel Vienna Hauptbahnhof", "12/24~27", 3, "₩711,000", "중앙역 400m. 평점 8.8. 취소 불가 상품, 조식 미포함. 아침은 중앙역 안 빵집·카페에서 해결"],
+  ["프라하", "Hotel Residence Agnes", "12/27~29", 2, "₩710,000", "조식 포함. 구시가 광장 도보 7~8분"]
+];
+
+/* [날짜, 구간, 수단, 소요, 요금, 상태종류, 상태글] */
+var MOVES = [
+  ["12/18", "인천 → 뮌헨", "LH719 (13:30 → 18:35)", "약 13시간 5분", "", "done", ""],
+  ["12/18", "뮌헨 공항 → 중앙역", "S8·S1", "약 40분", "2인 약 €28~30", "plain", "현장 구매"],
+  ["12/19", "뮌헨 → 뉘른베르크", "바이에른 티켓(RE) 또는 ICE", "1시간 40분 / 1시간 10분", "2인 €38~44 / ICE 1인 €10~30", "todo", "킥오프 확정 후"],
+  ["12/20", "뉘른베르크 ⇄ 로텐부르크", "지역열차 (환승 2회). 갈 때 약 10:30, 올 때 약 18시 [확인 필요]", "편도 약 1시간 20분", "바이에른 티켓 2인 €38~44", "plain", "현장 구매"],
+  ["12/21", "뉘른베르크 → 함부르크", "ICE (14시 전후 출발 [확인 필요])", "약 4시간 30분", "2인 €60~200 (추정)", "todo", "시간표 미확정. **판매 시작 시 바로 예매 + 좌석 지정**"],
+  ["12/23→24", "함부르크 중앙역 → 빈 중앙역", "나이트젯 NJ491", "20:28 → 09:18", "2인 €359.80", "done", "환불 불가"],
+  ["12/27", "빈 → 프라하", "레일젯 / RegioJet (10~11시대 출발)", "약 4시간", "2인 €30~100 (추정)", "todo", "판매 전"],
+  ["12/29", "프라하 → 공항", "택시·우버", "약 30~40분", "600~800 CZK", "", ""],
+  ["12/29", "프라하 → 뮌헨", "LH1691 (13:45 → 14:40)", "약 55분", "", "done", ""],
+  ["12/29→30", "뮌헨 → 인천", "LH718 (16:00 → 11:15)", "약 11시간 15분", "", "done", ""]
+];
+
+var PASSES = [
+  ["뮌헨", "12/19 바이에른 티켓 (시내 교통 포함)", "ICE를 탈 경우엔 Zone M 그룹 1일권 약 €19.70"],
+  ["뉘른베르크", "도보 위주, 12/20은 바이에른 티켓", ""],
+  ["함부르크", "HVV 앱 1일권", "페리 포함"],
+  ["빈", "72시간권 1인 약 €17~20", "12/24 10:30 개시 → 12/27 10:30 만료"],
+  ["프라하", "앱 30분권", "12/28에만 사용"]
+];
+
+var VIENNA = [
+  ["슈테판 광장 (구시가)", "U1 3정거장", "승차 6분, 문에서 문까지 약 15분"],
+  ["시청 광장 마켓", "트램 D, 환승 없음", "약 15~18분"],
+  ["벨베데레 상궁", "도보", "약 10~15분"],
+  ["프라터 대관람차", "U1 환승 없음", "약 10분"],
+  ["쇤브룬 궁전", "U1 → U4", "약 25분"]
+];
+
+/* [번호, 완료, 항목, 기한, 메모] */
+var TODOS = [
+  [1, true, "항공권 발권", "", ""],
+  [2, true, "독일 호텔 3곳 예약", "", "뮌헨 ₩303,000 / 뉘른베르크 ₩366,000 / 함부르크 ₩280,000"],
+  [3, true, "나이트젯 NJ491 예약", "", "€359.80, 티켓 A4 인쇄"],
+  [4, true, "빈 숙소 예약", "", "Leonardo Hotel Vienna Hauptbahnhof ₩711,000"],
+  [5, true, "프라하 숙소 예약", "", "₩710,000"],
+  [6, false, "12/24 이브 디너 예약", "직접 예약 예정", "참고 후보: Wiener Wirtschaft servus@wienerwirtschaft.com 또는 +43 1 22 111 364 (온라인 달력은 12/24가 막혀 있음). 대안 Meissl & Schadn은 온라인 예약 가능하나 2인은 12:00~16:45 시작만 남음 (10/1 기준)"],
+  [7, false, "12/21 뉘른베르크 → 함부르크 ICE 예매 + 좌석 지정", "판매 시작 시 바로", "12/13 시간표 개편으로 시간표 미확정, 예매 대기 중. DB Navigator에서 판매 시작 시 바로. 14시 전후 출발편"],
+  [8, true, "항공 3구간이 한 예약번호인지 확인", "", "확인 완료"],
+  [9, false, "축구: 살지 말지와 구매 경로 결정", "킥오프 확정 시", "킥오프 시각이 정해지면 그때 결정. 정보 탭의 축구 티켓 선택지 참고"],
+  [10, false, "로텐부르크 12/20 열차 운행·시각 확인 (갈 때 10시 이후 첫 열차, 올 때 18시대)", "10/15", ""],
+  [11, false, "축구 킥오프 확정 확인 → 티켓 결정, 12/19 열차 결정", "11/6 전후", ""],
+  [12, false, "12/25 저녁 식당 예약, 벨베데레 12/25 개관 확인·예매", "11월", ""],
+  [13, false, "쇤브룬 궁전 12/26 11:30 전후 시간 지정 예매", "11월", ""],
+  [14, false, "빈 → 프라하 열차 예매 (10~11시대 출발)", "판매 시작 즉시", ""],
+  [15, false, "미니어처 원더랜드 12/23 14:00 예약, 프라하 콘서트(선택)", "11월", ""],
+  [16, false, "호텔 문의: 뮌헨 짐 보관(12/19), 뉘른베르크 늦은 체크인·짐 보관(12/21), 함부르크 짐 보관(12/23)·조식", "11월", ""],
+  [17, false, "뮌헨 S반 공사 공지 확인", "11/20, 12/10", ""],
+  [18, false, "여행자 보험 (항공 지연·수하물 특약), eSIM", "12월 초", ""],
+  [19, false, "12월 초 운영시간 일괄 재확인 (마켓·박물관·궁전, 12/24~26 교통)", "12월 초", ""],
+  [20, false, "12/13 시간표 개편 후 나이트젯·프라하행 열차 시각 재확인", "12/14 이후", ""],
+  [21, false, "유럽 입국 제도 확인 (EES 시행 중, ETIAS 시행 여부)", "11월 중순", ""],
+  [22, false, "항공 좌석 지정(12/29 LH1691은 앞쪽), 온라인 체크인, 터미널 재확인", "출발 1주 전·전날", ""]
+];
+/* 계획서 0장 "남은 일 (급한 순서)" → 체크리스트 번호: 순위 */
+var URGENT = { 6: 1, 7: 2, 9: 3, 12: 4, 14: 5, 13: 6 };
+
+var PACK = [
+  ["서류·결제", [
+    "여권, 항공 e-티켓, 호텔·열차 확인서 (오프라인 저장), **나이트젯 티켓 A4 인쇄본**",
+    "해외 결제 카드 2장 이상, 유로 현금 1인 €100~150 (마켓은 현금만 받는 곳이 있음)",
+    "체코 코루나는 1~2천 CZK면 충분. ATM의 원화 환산 결제는 거절"
+  ]],
+  ["의류", [
+    "패딩, 방풍 겉옷, 발열 내의, 니트, 장갑·목도리·모자, 두꺼운 양말 여러 켤레",
+    "방수·미끄럼 방지 신발, 접이식 우산",
+    "이브 디너·콘서트용 단정한 옷 한 벌"
+  ]],
+  ["나이트젯용 작은 가방", [
+    "하룻밤 쓸 세면도구·갈아입을 옷, 귀마개, 슬리퍼, 물",
+    "샤워가 없으니 물티슈"
+  ]],
+  ["기타", [
+    "핫팩, 보조배터리, 유럽형 어댑터(C/F 타입)",
+    "경기장용 A4 이하 크기 가방",
+    "상비약, 립밤·핸드크림",
+    "휴대용 전기주전자가 필요하면 챙기기 (빈 호텔 객실에 없음)",
+    "캐리어 하나는 절반쯤 비워 가기 (마켓 기념품용, 루프트한자 수하물 규정 [확인 필요])"
+  ]]
+];
+
+var INFO = {
+  overview: [
+    ["기간", "2026-12-18(금) 인천 출발 → 12-30(수) 인천 도착. 호텔 10박 + 야간열차 1박 + 기내 1박 (11박 13일)"],
+    ["인원", "2인 (부부)"],
+    ["성격", "크리스마스 시즌 여행. 이브와 성탄절은 빈에서 보냄"],
+    ["도시 순서", "뮌헨(1박) → 뉘른베르크(2박, 로텐부르크 당일치기) → 함부르크(2박) → 나이트젯(1박) → 빈(3박) → 프라하(2박) → 뮌헨 환승 귀국"]
+  ],
+  route: [
+    ["stop", "인천"], ["leg", "LH719"], ["stop", "뮌헨"], ["leg", "ICE"], ["stop", "뉘른베르크 ⇄ 로텐부르크 (지역열차)"],
+    ["leg", "ICE (약 4시간 30분)"], ["stop", "함부르크"], ["leg", "나이트젯 NJ491 (야간)"], ["stop", "빈"],
+    ["leg", "열차 (약 4시간)"], ["stop", "프라하"], ["leg", "LH1691"], ["stop", "뮌헨 (환승)"], ["leg", "LH718"], ["stop", "인천"]
+  ],
+  rules: [
+    "✅ = 예약·결제 완료 / ⬜ = 아직 해야 할 일",
+    "[확인 필요] = 운영시간·시각 등 출발 전에 다시 확인해야 하는 내용",
+    "운영시간은 대부분 2025년 기준이라 12월 초에 한 번에 재확인합니다.",
+    "환율은 €1 ≈ ₩1,600, 1 CZK ≈ ₩65로 가정했습니다.",
+    "시각은 모두 현지 시각입니다. 식사는 추천입니다.",
+    "모든 날 호텔 출발(또는 체크아웃)은 10:00 이후입니다. 예외는 열차가 09:18에 빈에 도착하는 12/24 하루뿐이고, 이날은 도착 뒤 일정을 느슨하게 잡았습니다.",
+    "하루 방문지는 핵심 2~3곳으로 줄였고, 뺀 곳은 날짜별 \"여유 있으면\" 항목으로 남겼습니다. 가장 긴 날은 축구를 볼 경우의 12/19와 이동이 긴 12/21입니다.",
+    "해가 있는 동안(대략 16시까지)은 야외·전망을, 해가 진 뒤에는 마켓·야경·식사를 배치했습니다. 밤 복귀는 늦어질 수 있습니다.",
+    "계획서 작성일 2026-10-03 (여유 일정으로 개정)."
+  ],
+  fixed: [
+    ["뮌헨 1박", "₩303,000"], ["뉘른베르크 2박", "₩366,000"], ["함부르크 2박", "₩280,000"], ["빈 3박", "₩711,000"], ["프라하 2박", "₩710,000"],
+    ["호텔 10박 합계 (1박 평균 ₩237,000)", "₩2,370,000", 1],
+    ["나이트젯 (약 ₩58만)", "€359.80"]
+  ],
+  est: [
+    ["항공권", "발권 완료, 금액 자료 없음", "(별도)"],
+    ["호텔 10박", "확정 금액", "₩237만"],
+    ["나이트젯", "확정 금액", "약 ₩58만"],
+    ["도시 간 열차", "뮌헨→뉘른베르크·로텐부르크 €80~100, 뉘른베르크→함부르크 €60~200, 빈→프라하 €30~100", "약 ₩24~64만"],
+    ["시내 교통·택시", "뮌헨 공항 €30, 함부르크 €60~80, 빈 72시간권 €36~40, 프라하 택시·교통 1,000 CZK 등", "약 ₩37~42만"],
+    ["입장료·체험", "쇤브룬·벨베데레·대관람차·니콜라이 추모관·미니어처 원더랜드·프라하성 등", "약 ₩64~88만"],
+    ["식비", "2인 하루 €90~140 × 약 11일 + 이브 디너 €150", "약 ₩184~272만"],
+    ["기타", "기념품, 팁, 통신, 보험, 도시세, 공항 왕복", "약 ₩60~100만"],
+    ["합계 (항공·축구 제외)", "1인 약 ₩332~431만", "약 ₩664~861만", 1],
+    ["축구 티켓 (살 경우)", "재판매 2연석 1장 €136~180 (10/1 조회)", "약 ₩44~58만 추가"]
+  ],
+  estNotes: [
+    "호텔 표시가에 도시세가 빠져 현장에서 따로 낼 수 있습니다 [확인 필요].",
+    "팁은 세 나라 모두 식당에서 5~10% 정도를 올려 냅니다."
+  ],
+  markets: [
+    ["뮌헨", "마리엔광장", "12/19 오전", "21시 마감. 보통 12/24까지 [확인 필요]"],
+    ["뉘른베르크", "크리스트킨들레스마르크트", "12/20 밤, 12/21 오전", "2026: 11/27~12/24, 10~21시"],
+    ["로텐부르크", "라이터레스마르크트", "12/20 낮~저녁", "보통 12/23까지 [확인 필요]"],
+    ["함부르크", "시청 광장", "12/21 밤, 12/22", "2026: 11/23~12/23, 11~21시"],
+    ["함부르크", "융페른슈티크 '바이서 차우버'", "12/23", "11시 개장 [확인 필요]"],
+    ["빈", "시청 광장", "12/24, 12/26", "2026: 11/13~12/26. 12/24는 10~18:30"],
+    ["빈", "쇤브룬", "12/26", "[확인 필요]"],
+    ["프라하", "구시가 광장", "12/27~28", "1월 초까지"]
+  ],
+  sun: [
+    ["12/18~19", "뮌헨", "08:00 – 16:20"],
+    ["12/20", "로텐부르크", "08:12 – 16:21"],
+    ["12/21~23", "함부르크", "08:34 – 16:01 (낮이 가장 짧음)"],
+    ["12/24~27", "빈", "07:44 – 16:04"],
+    ["12/27~29", "프라하", "08:01 – 16:05"]
+  ],
+  sunNote: "야외·전망은 10시 30분~16시에 몰고, 해가 진 뒤에는 마켓·야경·식사로 돌립니다.",
+  holidays: [
+    ["12/20(일)", "뉘른베르크·로텐부르크", "일반 상점 휴무, 열차 감편"],
+    ["12/24(목)", "빈", "상점 오후 일찍 폐점, 마켓 18:30 마감, 식당 휴무 많음, 저녁 대중교통 15분 간격"],
+    ["12/25(금)", "빈", "공휴일. 상점 휴무. 박물관·궁전은 대체로 영업 [확인 필요]"],
+    ["12/26(토)", "빈", "공휴일. 상동"],
+    ["12/27(일)", "빈 → 프라하", "빈 상점 휴무. 중앙역 안 식당가·슈퍼는 영업"],
+    ["12/28(월)", "프라하", "일부 미술관 월요일 휴관. 프라하성은 개방"]
+  ],
+  holidayNote: "12/13(일)에 유럽 철도 시간표가 바뀝니다. 12/21 ICE는 이 개편 때문에 아직 시간표가 확정되지 않아 예매 대기 중입니다. 나이트젯과 빈→프라하 열차 시각도 그 뒤에 다시 확인합니다.",
+  weather: [
+    ["뮌헨", "5℃ / −1℃", "눈 올 가능성이 가장 높음"],
+    ["뉘른베르크·로텐부르크", "3~4℃ / −1~−2℃", "밤 영하권, 돌길 결빙 주의"],
+    ["함부르크", "5℃ / 0℃", "비·바람이 잦고 가장 흐림"],
+    ["빈", "4℃ / 0℃", "비교적 맑음"],
+    ["프라하", "5℃ / 1℃", "가장 건조, 성 언덕은 바람이 셈"]
+  ],
+  weatherNotes: [
+    "패딩 또는 두꺼운 코트, 장갑·목도리·모자, 방수되고 미끄럽지 않은 신발, 두꺼운 양말, 핫팩.",
+    "경기장과 밤 마켓처럼 오래 서 있는 날(12/19, 12/20)은 발열 내의와 신발용 핫팩까지 챙깁니다.",
+    "실제 예보는 12/8경부터 확인합니다."
+  ],
+  football: [
+    ["FC Bayern 공식 2차시장", "회원 전용. 보통 경기 주간에 비회원에게 열리지만 몇 분 안에 팔림", "정가 + 15% + €5~8"],
+    ["FC Bayern Tours 패키지", "브레멘전 매진. 취소분 문의: info@fcbayerntours.de", "€235~"],
+    ["FootballTicketNet (재판매)", "2연석 등급 4 €136~", "1장 €114~"],
+    ["StubHub (재판매)", "2연석 등급 4 €155~, 수수료 별도", "1장 €139~"],
+    ["마이리얼트립 '온리원' (구매대행)", "12/19 브레멘전 목록에 있음. 문의 후 견적", "문의"]
+  ],
+  footballNotes: [
+    "재판매 표는 구단 규정상 무효 처리될 위험이 있습니다. 환불 보장이 명시된 곳을 고릅니다.",
+    "재판매 사이트의 \"12/19 15:30\"은 임시값입니다. 날짜가 바뀌어도 표가 유효한지 확인합니다."
+  ],
+  apps: [
+    "DB Navigator (독일 열차), HVV (함부르크), Wiener Linien (빈), PID Lítačka (프라하)",
+    "Lufthansa, ÖBB, Uber·Bolt (프라하 택시)",
+    "구글맵: 엑셀 \"장소_구글맵\" 시트의 링크를 즐겨찾기에 저장"
+  ],
+  diff1: [
+    ["뮌헨 숙소", "Eurostars Book Hotel (조회가)", "NH Collection München Bavaria ₩303,000 ✅"],
+    ["뉘른베르크 숙소", "Franconia City Hotel (토요일 프런트 20시 마감)", "Leonardo Royal Hotel Nürnberg ₩366,000 ✅"],
+    ["함부르크 숙소", "Holiday Inn HafenCity ₩364,297 (조회가)", "같은 호텔 ₩280,000 ✅"],
+    ["빈 숙소", "미정 (ARTIST 기준, 이후 매진)", "Leonardo Hotel Vienna Hauptbahnhof ₩711,000 ✅"],
+    ["나이트젯", "알토나 20:13 출발, 미예약", "함부르크 중앙역 20:28 출발, Double(샤워 없음) €359.80 ✅"],
+    ["호텔 합계", "₩2,984,131", "₩2,370,000"],
+    ["전체 예산", "약 ₩746~943만", "약 ₩664~861만"],
+    ["12/18 입국", "45~60분", "60~90분 (EES 등록)"],
+    ["12/22 함부르크", "시청부터 시작", "니콜라이 추모관부터 시작, 비 올 때 대안 추가"],
+    ["12/24 빈", "호프부르크까지 산책, 자정 미사", "산책 축소, 자정 미사는 선택, 도착 직후 장보기"],
+    ["12/25 빈", "링 트램 → 대관람차(16:30)", "오전 휴식 → 벨베데레 → 대관람차(15:15) → 링 야경"],
+    ["12/26 빈", "쇤브룬 + 박물관 + 마켓 + 디너", "쇤브룬(11:30 전후) → 휴식 → 마켓. 호프부르크 산책과 박물관은 선택"],
+    ["12/28 프라하", "09:45 성 도착", "10:15 호텔 출발, 10:45 성 도착, 16:15 이후 휴식"],
+    ["12/29 공항", "11:30 택시", "11:00 택시, 오전 산책 생략"],
+    ["운영시간", "벨베데레 9~19시, 황금소로 9~17시", "벨베데레 9~18시, 황금소로 겨울 9~16시"]
+  ],
+  diff2Lead: "2026-10-03 여유 일정 개정. 원칙: 아침 10시 이후 호텔 출발, 하루 핵심 2~3곳으로 방문지 축소, 점심 1시간 이상과 카페 휴식 추가. 야외·전망은 낮에, 마켓·야경·식사는 저녁에 둡니다.",
+  diff2: [
+    ["12/19 뮌헨", "09:45 체크아웃", "10:15 체크아웃. 프라우엔교회는 선택"],
+    ["12/20 로텐부르크", "09:30 출발, 17시 귀환 열차, 부르크가르텐·자유 시간 포함", "약 10:30 출발, 약 18시 귀환 열차 [확인 필요]. 부르크가르텐·시청 탑은 선택, 카페 휴식 추가"],
+    ["12/21 뉘른베르크", "09:30 체크아웃, 구시가 5곳, 13시 전후 ICE, 점심은 열차 안", "10:15 체크아웃, 낮 마켓과 카이저부르크(전망만), 구시가에서 점심, 14시 전후 ICE → 18:30 전후 도착. 교회·목조 골목은 선택"],
+    ["12/22 함부르크", "10:00 시작, 칠레하우스·미헬·구 엘베 터널 포함", "10:15 출발, 니콜라이 추모관·시청 광장·항구·엘프필하모니. 17:15 호텔 휴식 추가. 나머지는 선택"],
+    ["12/23 함부르크", "10:00 전 체크아웃", "10:30 체크아웃. 짐은 저녁 뒤 19:30에 찾음"],
+    ["12/24 빈", "호프부르크는 12/26으로, 이브 디너 Wiener Wirtschaft 가정", "호프부르크는 선택. 이브 디너는 직접 예약 예정"],
+    ["12/25 빈", "아침은 역 안 빵집 또는 호텔 조식", "호텔 조식 미포함 확인. 10:15 출발, 아침은 역 안 빵집·카페"],
+    ["12/26 빈", "쇤브룬 09:30, 호프부르크 산책", "10:15 출발, 쇤브룬 11:30 전후. 호프부르크는 선택, 15:00부터 휴식"],
+    ["12/27 빈 → 프라하", "08:15 체크아웃, 09시경 열차, 천문시계·구시청 탑", "10:15 체크아웃, 10~11시대 열차. 오후는 구시가 광장과 카를교 야경만"],
+    ["12/28 프라하", "08:30 출발, 09:00 성 입장", "10:15 출발, 10:45 성 입장"],
+    ["12/29 프라하", "08:30 조식 뒤 구시가 산책", "산책 생략(선택으로 20~30분), 10:45 체크아웃"],
+    ["예약 상태", "항공 한 예약번호 확인 필요, ICE \"지금 예매\", 빈 호텔 조건 확인 필요", "항공 확인 완료 ✅, ICE는 판매 시작 시 바로 예매, 빈 호텔은 취소 불가·조식 미포함"]
+  ]
+};
+
+/* ===== 날짜 계산 (현지 날짜 기준) ===== */
+function tripStatus(now) {
+  var t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var start = new Date(2026, 11, 18);
+  var diff = Math.round((t0 - start) / 86400000);
+  if (diff < 0) return { idx: 0, today: -1, label: "출발까지 D-" + (-diff) };
+  if (diff <= 12) return { idx: diff, today: diff, label: "여행 " + (diff + 1) + "일째" };
+  return { idx: 0, today: -1, label: "여행 종료" };
+}
+
+/* ===== 렌더링 ===== */
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function fmt(s) {
+  return esc(s)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\[확인 필요(?::\s*([^\]]+))?\]/g, function (m, d) { return '<span class="chk">확인 필요' + (d ? ": " + d : "") + "</span>"; })
+    .replace(/✅/g, '<span class="bdg done">✓ 완료</span>')
+    .replace(/⬜/g, '<span class="bdg todo">할 일</span>');
+}
+function notes(arr) { return '<ul class="notes">' + arr.map(function (n) { return "<li><span>" + fmt(n) + "</span></li>"; }).join("") + "</ul>"; }
+function head(t, sub) { return '<div class="h"><h3>' + esc(t) + "</h3>" + (sub ? "<span>" + esc(sub) + "</span>" : "") + "</div>"; }
+function kv(pairs) {
+  var h = pairs.filter(function (p) { return p[1]; }).map(function (p) { return "<div><dt>" + esc(p[0]) + "</dt><dd>" + fmt(p[1]) + "</dd></div>"; }).join("");
+  return h ? '<dl class="kv">' + h + "</dl>" : "";
+}
+var ICON_MOVE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none"/></svg>';
+var ICON_PREV = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none"/></svg>';
+var ICON_NEXT = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none"/></svg>';
+
+function timeHtml(t) {
+  var p = "", m = t, s = "";
+  if (t.indexOf("|") >= 0) { var a = t.split("|"); p = a[0]; m = a[1]; s = a[2]; }
+  var cls = /^\d{2}:\d{2}$/.test(m) ? "" : ' class="txt"';
+  return (p ? "<small>" + esc(p) + "</small>" : "") + "<b" + cls + ">" + esc(m) + "</b>" + (s ? "<small>" + esc(s) + "</small>" : "");
+}
+
+var state = { tab: "schedule", day: 0, today: -1 };
+
+function renderChips() {
+  var el = document.getElementById("chips");
+  el.innerHTML = DAYS.map(function (d, i) {
+    var isToday = i === state.today;
+    return '<button type="button" class="chip' + (isToday ? " today" : "") + '" id="chip-' + i + '" data-day="' + i + '" aria-pressed="' + (i === state.day) + '">' +
+      '<span class="w">' + (isToday ? "오늘 · " : "") + d.dow + '</span><span class="d">' + d.date + '</span><span class="c">' + esc(d.chip) + "</span></button>";
+  }).join("");
+}
+
+function renderDay() {
+  var i = state.day, d = DAYS[i];
+  var h = '<article class="board"><div class="board-top"><p class="board-day">Day ' + (i + 1) + " · <b>" + d.date + "(" + d.dow + ")</b>" +
+    (i === state.today ? '<span class="tag-today">오늘</span>' : "") + "</p>" +
+    '<div class="nav-sm"><button type="button" data-go="' + (i - 1) + '" aria-label="이전 날 보기"' + (i === 0 ? " disabled" : "") + ">" + ICON_PREV + "</button>" +
+    '<button type="button" data-go="' + (i + 1) + '" aria-label="다음 날 보기"' + (i === DAYS.length - 1 ? " disabled" : "") + ">" + ICON_NEXT + "</button></div></div>" +
+    "<h2>" + esc(d.title) + '</h2><p class="key">' + esc(d.key) + "</p>" +
+    '<dl class="facts"><div><dt>숙소</dt><dd>' + esc(d.stay) + "</dd></div><div><dt>강도</dt><dd>" + esc(d.level) + "</dd></div>" +
+    (d.sun ? "<div><dt>일출–일몰</dt><dd>" + esc(d.sun) + "</dd></div>" : "") + "</dl></article>";
+  if (d.alert) h += '<p class="alert">' + fmt(d.alert) + "</p>";
+  h += head("시간표", "현지 시각") + '<ol class="tl">' + d.items.map(function (it) {
+    return '<li><div class="time">' + timeHtml(it[0]) + '</div><div class="rail"></div><div class="body"><p class="place">' + fmt(it[1]) + "</p>" +
+      '<p class="what">' + fmt(it[2]) + "</p>" + (it[3] ? '<p class="move">' + ICON_MOVE + "<span>" + fmt(it[3]) + "</span></p>" : "") + "</div></li>";
+  }).join("") + "</ol>";
+  if (d.scen) {
+    h += head("킥오프 시나리오") + '<ul class="recs">' + d.scen.map(function (s) {
+      return '<li><div class="rec-h"><b>' + esc(s[0]) + "</b></div><p>" + fmt(s[1]) + "</p></li>";
+    }).join("") + "</ul>";
+  }
+  if (d.opt) h += head("여유 있으면") + '<div class="opt">' + notes(d.opt) + "</div>";
+  if (d.notes) h += head("메모·주의") + notes(d.notes);
+  var pv = DAYS[i - 1], nx = DAYS[i + 1];
+  h += '<div class="pager"><button type="button" data-go="' + (i - 1) + '"' + (pv ? "" : " disabled") + ">" + (pv ? "이전 날 " + pv.date + "(" + pv.dow + ")" : "첫날") + "</button>" +
+    '<button type="button" data-go="' + (i + 1) + '"' + (nx ? "" : " disabled") + ">" + (nx ? "다음 날 " + nx.date + "(" + nx.dow + ")" : "마지막 날") + "</button></div>";
+  document.getElementById("day").innerHTML = h;
+}
+
+function setDay(i, scroll) {
+  if (i < 0 || i >= DAYS.length) return;
+  state.day = i;
+  var chips = document.getElementById("chips");
+  Array.prototype.forEach.call(chips.children, function (c, k) { c.setAttribute("aria-pressed", String(k === i)); });
+  var c = chips.children[i];
+  if (c) chips.scrollLeft = (c.offsetLeft - chips.offsetLeft) - (chips.clientWidth - c.offsetWidth) / 2;
+  renderDay();
+  if (scroll) { try { window.scrollTo(0, 0); } catch (e) {} }
+}
+
+function statusBadge(kind, text) {
+  var b = kind === "done" ? '<span class="bdg done">✓ 완료</span>' : kind === "todo" ? '<span class="bdg todo">미예매</span>' : kind === "plain" ? '<span class="bdg plain">' + esc(text) + "</span>" : "";
+  return b;
+}
+
+function renderBooking() {
+  var h = head("항공", "루프트한자 3구간 · 발권 완료") + '<div class="cards">' + FLIGHTS.map(function (f) {
+    return '<div class="card"><div class="row"><div><p class="ey">' + esc(f[1]) + " · " + esc(f[0]) + '</p><p class="nm">' + esc(f[2]) + '</p></div><span class="bdg done">✓ 완료</span></div>' +
+      '<p class="big num">' + esc(f[3]) + '</p><p class="sub">' + esc(f[4]) + "</p></div>";
+  }).join("") + "</div>" +
+    '<p class="lead" style="margin-top:10px">세 구간이 한 예약번호임을 확인했습니다. 연결을 놓치면 항공사가 다음 편을 책임집니다.</p>';
+
+  h += head("호텔", "5곳 10박 · 합계 ₩2,370,000") + '<div class="cards">' + HOTELS.map(function (x) {
+    return '<div class="card"><div class="row"><div><p class="ey">' + esc(x[0]) + " · " + esc(x[2]) + " · " + x[3] + '박</p><p class="nm">' + esc(x[1]) + '</p></div><span class="bdg done">✓ 완료</span></div>' +
+      '<p class="big">' + esc(x[4]) + '</p><p class="memo">' + fmt(x[5]) + "</p></div>";
+  }).join("") + "</div>";
+
+  h += head("야간열차") + '<div class="cards"><div class="card"><div class="row"><div><p class="ey">12/23~24 · 1박</p><p class="nm">나이트젯 NJ491 2인실 Double</p></div><span class="bdg done">✓ 완료</span></div>' +
+    '<p class="big">€359.80 <small>2인 · 환불 불가</small></p><p class="sub">12/23 20:28 함부르크 중앙역 → 12/24 09:18 빈 중앙역</p>' +
+    '<p class="memo">402호차 침대 91·92. 샤워 없음, 아침 포함. 티켓은 A4 세로로 인쇄하고 예약자 여권 지참.</p></div></div>';
+
+  h += head("도시 간 이동", "10구간") + '<ul class="recs">' + MOVES.map(function (m) {
+    return '<li><div class="rec-h"><b>' + esc(m[1]) + "</b>" + statusBadge(m[5], m[6]) + "</div>" +
+      kv([["날짜", m[0]], ["수단", m[2]], ["소요", m[3]], ["요금", m[4]], ["상태", m[5] === "plain" ? "" : m[6]]]) + "</li>";
+  }).join("") + "</ul>";
+
+  h += head("도시 내 교통권") + '<ul class="recs">' + PASSES.map(function (p) {
+    return '<li><div class="rec-h"><b>' + esc(p[0]) + "</b></div>" + kv([["교통권", p[1]], ["비고", p[2]]]) + "</li>";
+  }).join("") + "</ul>";
+
+  h += head("빈 중앙역 숙소에서", "어림값") + '<ul class="recs">' + VIENNA.map(function (v) {
+    return '<li><div class="rec-h"><b>' + esc(v[0]) + "</b></div>" +
+      kv([["방법", v[1]], ["시간", v[2]]]) + "</li>";
+  }).join("") + "</ul>";
+  document.getElementById("view-booking").innerHTML = h;
+}
+
+/* ===== 체크 상태 (localStorage, 없어도 동작) ===== */
+var STORE_KEY = "winter-trip-2026-checks";
+var checks = {};
+function loadChecks() {
+  try { var raw = window.localStorage.getItem(STORE_KEY); if (raw) { var o = JSON.parse(raw); if (o && typeof o === "object") checks = o; } } catch (e) { checks = {}; }
+}
+function saveChecks() { try { window.localStorage.setItem(STORE_KEY, JSON.stringify(checks)); } catch (e) {} }
+function isOn(id, def) { return Object.prototype.hasOwnProperty.call(checks, id) ? !!checks[id] : !!def; }
+
+function progHtml(label, done, total) {
+  var pct = total ? Math.round(done / total * 100) : 0;
+  return '<div class="prog"><p><span>' + esc(label) + '</span><span class="num">' + total + "개 중 " + done + "개 완료</span></p>" +
+    '<div class="bar" role="progressbar" aria-label="' + esc(label) + '" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + done + '"><i style="width:' + pct + '%"></i></div></div>';
+}
+
+function renderTodo() {
+  var list = TODOS.map(function (t) { return { n: t[0], on: isOn("todo-" + t[0], t[1]), t: t }; });
+  var done = list.filter(function (x) { return x.on; }).length;
+  list.sort(function (a, b) {
+    if (a.on !== b.on) return a.on ? 1 : -1;
+    var ra = URGENT[a.n] || 99, rb = URGENT[b.n] || 99;
+    if (!a.on && ra !== rb) return ra - rb;
+    return a.n - b.n;
+  });
+  var h = head("예약·확인", "미완료가 위") + progHtml("예약·확인", done, list.length) + '<ul class="cks">' + list.map(function (x) {
+    var t = x.t, id = "todo-" + x.n, meta = "";
+    if (!x.on && URGENT[x.n]) meta += '<span class="bdg todo">급한 순서 ' + URGENT[x.n] + "</span>";
+    if (t[3]) meta += '<span class="bdg plain">기한 ' + esc(t[3]) + "</span>";
+    return '<li class="ck' + (x.on ? " on" : "") + '"><label for="' + id + '"><input type="checkbox" id="' + id + '"' + (x.on ? " checked" : "") + "><span>" +
+      '<span class="t">' + fmt(t[2]) + "</span>" + (t[4] ? '<span class="m">' + fmt(t[4]) + "</span>" : "") + (meta ? '<span class="meta">' + meta + "</span>" : "") + "</span></label></li>";
+  }).join("") + "</ul>";
+
+  var k = 0, total = 0, pdone = 0, ph = "";
+  PACK.forEach(function (g) {
+    ph += '<p class="grp">' + esc(g[0]) + '</p><ul class="cks">' + g[1].map(function (item) {
+      k++; total++;
+      var id = "pack-" + k, on = isOn(id, false);
+      if (on) pdone++;
+      return '<li class="ck' + (on ? " on" : "") + '"><label for="' + id + '"><input type="checkbox" id="' + id + '"' + (on ? " checked" : "") + '><span><span class="t">' + fmt(item) + "</span></span></label></li>";
+    }).join("") + "</ul>";
+  });
+  h += head("준비물", "체크는 이 기기에만 저장") + progHtml("준비물", pdone, total) + ph;
+  document.getElementById("view-todo").innerHTML = h;
+}
+
+function tbl(rows) {
+  return '<div class="tbl"><table>' + rows.map(function (r) { return "<tr" + (r[2] ? ' class="sum"' : "") + '><th scope="row">' + fmt(r[0]) + "</th><td>" + fmt(r[1]) + "</td></tr>"; }).join("") + "</table></div>";
+}
+function sec(id, title, body, open) {
+  return '<details class="sec" id="' + id + '"' + (open ? " open" : "") + "><summary>" + esc(title) + '</summary><div class="in">' + body + "</div></details>";
+}
+function recs3(rows, l1, l2) {
+  return '<ul class="recs">' + rows.map(function (r) { return '<li><div class="rec-h"><b>' + fmt(r[0]) + "</b></div>" + kv([[l1, r[1]], [l2, r[2]]]) + "</li>"; }).join("") + "</ul>";
+}
+
+function renderInfo() {
+  var I = INFO, h = "";
+  h += sec("info-budget", "예산 (2인 기준)",
+    '<p class="sub-h">확정된 금액</p>' + tbl(I.fixed) +
+    '<p class="sub-h">전체 예산 추정</p><ul class="recs">' + I.est.map(function (r) {
+      return '<li><div class="rec-h"><b>' + esc(r[0]) + '</b><span class="amt">' + esc(r[2]) + "</span></div><p" + (r[3] ? "><strong>" + esc(r[1]) + "</strong>" : ' style="color:var(--muted)">' + esc(r[1])) + "</p></li>";
+    }).join("") + "</ul>" + '<div style="margin-top:12px">' + notes(I.estNotes) + "</div>", true);
+  h += sec("info-markets", "크리스마스 마켓", '<ul class="recs">' + I.markets.map(function (m) {
+    return '<li><div class="rec-h"><b>' + esc(m[1]) + '</b><span class="bdg plain">' + esc(m[0]) + "</span></div>" + kv([["방문일", m[2]], ["운영", m[3]]]) + "</li>";
+  }).join("") + "</ul>");
+  h += sec("info-sun", "일출·일몰", tbl(I.sun.map(function (s) { return [s[0] + " " + s[1], s[2]]; })) + '<p style="margin-top:10px">' + esc(I.sunNote) + "</p>");
+  h += sec("info-holidays", "공휴일·휴무", recs3(I.holidays.map(function (r) { return [r[0] + " " + r[1], r[2], ""]; }), "영향", "") + '<div style="margin-top:12px">' + notes([I.holidayNote]) + "</div>");
+  h += sec("info-weather", "날씨·복장 (평년값)", '<ul class="recs">' + I.weather.map(function (w) {
+    return '<li><div class="rec-h"><b>' + esc(w[0]) + '</b><span class="amt">' + esc(w[1]) + "</span></div><p>" + esc(w[2]) + "</p></li>";
+  }).join("") + '</ul><p class="lead" style="margin:6px 0 10px">기온은 최고 / 최저</p>' + notes(I.weatherNotes));
+  h += sec("info-football", "축구 티켓 선택지 (10/1 조회)", '<ul class="recs">' + I.football.map(function (f) {
+    return '<li><div class="rec-h"><b>' + esc(f[0]) + '</b><span class="amt">' + esc(f[2]) + '</span></div><p style="user-select:text;-webkit-user-select:text">' + esc(f[1]) + "</p></li>";
+  }).join("") + '</ul><div style="margin-top:12px">' + notes(I.footballNotes) + "</div>");
+  h += sec("info-apps", "앱", notes(I.apps));
+  h += sec("info-overview", "여행 개요·표기 규칙",
+    '<ul class="recs">' + I.overview.map(function (o) { return '<li><div class="rec-h"><b>' + esc(o[0]) + "</b></div><p>" + esc(o[1]) + "</p></li>"; }).join("") + "</ul>" +
+    '<p class="sub-h">경로</p><ol class="route">' + I.route.map(function (r) { return '<li class="' + r[0] + '"><i></i><span>' + esc(r[1]) + "</span></li>"; }).join("") + "</ol>" +
+    '<p class="sub-h">표기 규칙·원칙</p>' + notes(I.rules));
+  h += sec("info-diff", "초안에서 바뀐 점", recs3(I.diff1, "초안", "최종") +
+    '<p class="sub-h" style="margin-top:20px">여유 일정 개정에서 바뀐 점</p><p class="lead">' + esc(I.diff2Lead) + "</p>" + recs3(I.diff2, "개정 전", "개정 후"));
+  document.getElementById("view-info").innerHTML = h;
+}
+
+var TABS = ["schedule", "booking", "todo", "info"];
+function setTab(t, fromHash) {
+  if (TABS.indexOf(t) < 0) t = "schedule";
+  state.tab = t;
+  TABS.forEach(function (k) {
+    document.getElementById("view-" + k).hidden = k !== t;
+    var b = document.getElementById("tab-" + k);
+    if (k === t) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  });
+  if (!fromHash) { try { if (window.location.hash !== "#" + t) window.location.hash = t; } catch (e) {} }
+  try { window.scrollTo(0, 0); } catch (e) {}
+  if (t === "schedule") setDay(state.day, false);
+}
+
+function init() {
+  var st = tripStatus(new Date());
+  state.day = st.idx; state.today = st.today;
+  document.getElementById("status-pill").textContent = st.label;
+  loadChecks();
+  renderChips(); renderDay(); renderBooking(); renderTodo(); renderInfo();
+
+  document.getElementById("chips").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-day]"); if (b) setDay(Number(b.getAttribute("data-day")), true);
+  });
+  document.getElementById("day").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-go]"); if (b && !b.disabled) setDay(Number(b.getAttribute("data-go")), true);
+  });
+  document.querySelector(".tabs").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-tab]"); if (b) setTab(b.getAttribute("data-tab"));
+  });
+  document.getElementById("view-todo").addEventListener("change", function (e) {
+    var el = e.target; if (!el || el.type !== "checkbox") return;
+    checks[el.id] = el.checked; saveChecks();
+    var id = el.id; renderTodo();
+    var again = document.getElementById(id); if (again) { try { again.focus({ preventScroll: true }); } catch (err) {} }
+  });
+  window.addEventListener("hashchange", function () {
+    var t = (window.location.hash || "").replace("#", ""); if (t && t !== state.tab) setTab(t, true);
+  });
+  var h0 = ""; try { h0 = (window.location.hash || "").replace("#", ""); } catch (e) {}
+  setTab(TABS.indexOf(h0) >= 0 ? h0 : "schedule", true);
+}
+if (typeof document !== "undefined") init();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
