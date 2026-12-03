@@ -1,5 +1,5 @@
 /* 오프라인에서도 열리게 앱 파일을 저장해 둔다. 내용을 고치면 VERSION을 올린다. */
-var VERSION = 'winter-trip-v1';
+var VERSION = 'winter-trip-v8';
 var SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {
